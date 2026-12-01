@@ -18,20 +18,28 @@
 
     * { box-sizing: border-box; }
 
-    body { margin: 0; }
+    body {
+      height: 100svh;
+      margin: 0;
+      overflow: hidden;
+    }
 
     .page {
       width: min(1120px, calc(100% - 40px));
+      height: 100%;
       margin: 0 auto;
-      padding: 48px 0 32px;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 0 14px;
     }
 
     header {
+      flex: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding-bottom: 20px;
+      padding-bottom: 18px;
       border-bottom: 1px solid #dcdcd5;
     }
 
@@ -46,10 +54,16 @@
       font-size: 13px;
     }
 
-    main { padding-top: 64px; }
+    main {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      padding-top: 26px;
+    }
 
     .eyebrow {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       color: #54745f;
       font-size: 12px;
       font-weight: 700;
@@ -59,66 +73,182 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(38px, 7vw, 68px);
+      font-size: clamp(36px, 6vw, 58px);
       line-height: 1.04;
       letter-spacing: -.055em;
     }
 
     .intro {
-      max-width: 580px;
-      margin: 18px 0 28px;
+      max-width: 600px;
+      margin: 14px 0 20px;
       color: #62675f;
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.6;
     }
+
+    .gallery {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      padding-top: 24px;
+      border-top: 1px solid #dcdcd5;
+    }
+
+    .gallery-heading {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .gallery-heading .eyebrow { margin: 0; }
 
     .pdf-link {
-      display: inline-flex;
-      min-height: 44px;
-      align-items: center;
-      padding: 0 17px;
-      border-radius: 6px;
-      background: #263d30;
-      color: #fff;
-      font-size: 14px;
+      color: #365542;
+      font-size: 13px;
       font-weight: 650;
-      text-decoration: none;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
     }
 
-    .pdf-link:hover { background: #365542; }
-    .pdf-link:focus-visible { outline: 3px solid #85a58f; outline-offset: 3px; }
-
-    .viewer {
+    .sheet {
+      display: grid;
+      flex: 1;
+      grid-template-columns: minmax(0, 1.8fr) minmax(240px, .7fr);
+      grid-template-rows: minmax(0, 1fr);
       overflow: hidden;
-      margin-top: 44px;
+      min-height: 0;
       border: 1px solid #d7d8d1;
       border-radius: 9px;
-      background: #e8e8e3;
+      background: #fff;
       box-shadow: 0 12px 32px rgb(34 38 32 / 8%);
     }
 
-    .viewer iframe {
-      display: block;
-      width: 100%;
-      height: min(82vh, 900px);
-      min-height: 540px;
-      border: 0;
+    .sheet-stage {
+      display: grid;
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      place-items: center;
+      padding: 14px;
       background: #e8e8e3;
     }
 
+    .sheet-stage img {
+      display: block;
+      position: absolute;
+      inset: 14px;
+      width: calc(100% - 28px);
+      height: calc(100% - 28px);
+      object-fit: contain;
+    }
+
+    .sheet-details {
+      align-self: center;
+      padding: 32px;
+    }
+
+    .sheet-count {
+      margin: 0 0 16px;
+      color: #54745f;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+    }
+
+    .sheet-description {
+      margin: 0;
+      color: #62675f;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .sheet-navigation {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 16px;
+    }
+
+    .page-picker {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button {
+      min-width: 38px;
+      min-height: 38px;
+      border: 1px solid #d7d8d1;
+      border-radius: 6px;
+      background: #fff;
+      color: #30362f;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) { border-color: #54745f; }
+
+    button:focus-visible, .pdf-link:focus-visible {
+      outline: 3px solid #85a58f;
+      outline-offset: 3px;
+    }
+
+    button[aria-current="page"] {
+      border-color: #263d30;
+      background: #263d30;
+      color: #fff;
+    }
+
+    .step-button { padding: 0 12px; }
+    .step-button:disabled { color: #999d96; cursor: default; }
+
     footer {
-      padding-top: 18px;
+      flex: none;
+      padding-top: 12px;
       color: #777b74;
       font-size: 12px;
     }
 
-    @media (max-width: 600px) {
-      .page { width: min(100% - 28px, 1120px); padding-top: 24px; }
-      .site-label { font-size: 12px; }
-      main { padding-top: 46px; }
-      .intro { font-size: 15px; }
-      .viewer { margin-top: 32px; border-radius: 6px; }
-      .viewer iframe { height: 72vh; min-height: 420px; }
+    @media (max-width: 720px) {
+      .page { width: min(100% - 28px, 1120px); padding: 16px 0 12px; }
+      header { padding-bottom: 12px; }
+      main { padding-top: 12px; }
+      .eyebrow { margin-bottom: 6px; }
+      h1 { font-size: clamp(32px, 8vw, 42px); }
+      .intro { margin: 8px 0 10px; font-size: 14px; line-height: 1.45; }
+      .gallery { padding-top: 10px; }
+      .gallery-heading { margin-bottom: 8px; }
+      .sheet { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+      .sheet-details { padding: 10px 14px 12px; }
+      .sheet-count { margin-bottom: 6px; }
+      h2 { margin-bottom: 6px; font-size: 22px; }
+      .sheet-description { font-size: 13px; line-height: 1.45; }
+      .sheet-navigation { flex-wrap: wrap; padding-top: 8px; }
+      .page-picker { order: -1; width: 100%; }
+      button { min-width: 34px; min-height: 34px; }
+      footer { padding-top: 8px; }
+    }
+
+    @media (max-width: 420px) {
+      .gallery-heading { align-items: flex-start; }
+      .step-button { padding: 0 8px; }
     }
   </style>
 </head>
@@ -132,15 +262,121 @@
     <main>
       <p class="eyebrow">Selected work</p>
       <h1>CAD Portfolio</h1>
-      <p class="intro">A collection of technical drawings, layouts, and design details. Browse the portfolio below or open the full PDF in a new tab.</p>
-      <a class="pdf-link" href="Neo_Tuble_CAD_Portfolio.pdf" target="_blank" rel="noopener">Open full portfolio PDF</a>
+      <p class="intro">Explore each drawing sheet on its own, with a short description of the design and views shown.</p>
 
-      <section class="viewer" aria-label="CAD portfolio PDF viewer">
-        <iframe src="Neo_Tuble_CAD_Portfolio.pdf" title="Neo Tuble CAD portfolio"></iframe>
+      <section class="gallery" aria-label="Drawing sheets">
+        <div class="gallery-heading">
+          <p class="eyebrow">Drawing sheets</p>
+          <a class="pdf-link" href="Neo_Tuble_CAD_Portfolio.pdf" target="_blank" rel="noopener">Open full PDF</a>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-stage">
+            <img id="sheet-image" src="assets/sheets/page-01.webp" alt="Water treatment system in plan, elevation, and isometric views">
+          </div>
+          <div class="sheet-details" aria-live="polite">
+            <p class="sheet-count" id="sheet-count">Sheet 1 of 8</p>
+            <h2 id="sheet-title">Water Treatment System</h2>
+            <p class="sheet-description" id="sheet-description">An equipment assembly with tanks, filters, piping, and a supporting frame, shown in plan, elevation, and isometric views.</p>
+          </div>
+        </div>
+
+        <nav class="sheet-navigation" aria-label="Portfolio sheet navigation">
+          <button class="step-button" id="previous-sheet" type="button" disabled>Previous</button>
+          <div class="page-picker" id="page-picker" aria-label="Choose a sheet"></div>
+          <button class="step-button" id="next-sheet" type="button">Next</button>
+        </nav>
       </section>
     </main>
 
     <footer>© Neo Tuble</footer>
   </div>
+
+  <script>
+    const sheets = [
+      {
+        title: "Water Treatment System",
+        description: "An equipment assembly with tanks, filters, piping, and a supporting frame, shown in plan, elevation, and isometric views.",
+        alt: "Water treatment system in plan, elevation, and isometric views"
+      },
+      {
+        title: "Treatment System Layout",
+        description: "Dimensioned plan, elevation, end, and isometric views show the equipment arrangement and its overall footprint.",
+        alt: "Dimensioned treatment system layout in plan, elevation, end, and isometric views"
+      },
+      {
+        title: "Enclosure Design — Perspective Views",
+        description: "Three-dimensional views show the cabinet, basin, faucet, ventilation openings, and lower access details with key dimensions.",
+        alt: "Three perspective views of a cabinet enclosure with basin and faucet"
+      },
+      {
+        title: "Enclosure Design — Elevations",
+        description: "Front and side elevations record the enclosure proportions, basin height, ventilation grille, and connection openings.",
+        alt: "Front and side elevation drawings of the enclosure with dimensions"
+      },
+      {
+        title: "Enclosure Sections",
+        description: "Sections A–A and B–B reveal the internal arrangement, component clearances, and routing beneath the basin.",
+        alt: "Plan view and two section views showing the enclosure's internal arrangement"
+      },
+      {
+        title: "Enclosure — Exterior Views",
+        description: "Four rendered angles show the enclosure and basin from multiple sides, including access panels, grille, faucet, and fittings.",
+        alt: "Four exterior views of the enclosure and basin"
+      },
+      {
+        title: "Solar Panel Array Layout",
+        description: "A three-panel array is shown in plan and isometric views, with spacing and overall installation dimensions.",
+        alt: "Three-panel solar array shown in plan and isometric views with dimensions"
+      },
+      {
+        title: "Solar Panel Module",
+        description: "Top, edge, and isometric views show the individual panel cell layout and overall module dimensions.",
+        alt: "Individual solar panel shown in top, edge, and isometric views"
+      }
+    ];
+
+    const image = document.getElementById("sheet-image");
+    const count = document.getElementById("sheet-count");
+    const title = document.getElementById("sheet-title");
+    const description = document.getElementById("sheet-description");
+    const previous = document.getElementById("previous-sheet");
+    const next = document.getElementById("next-sheet");
+    const picker = document.getElementById("page-picker");
+    let activeSheet = 0;
+
+    function showSheet(index) {
+      activeSheet = index;
+      const sheet = sheets[index];
+      image.src = `assets/sheets/page-${String(index + 1).padStart(2, "0")}.webp`;
+      image.alt = sheet.alt;
+      count.textContent = `Sheet ${index + 1} of ${sheets.length}`;
+      title.textContent = sheet.title;
+      description.textContent = sheet.description;
+      previous.disabled = index === 0;
+      next.disabled = index === sheets.length - 1;
+
+      for (const [buttonIndex, button] of [...picker.children].entries()) {
+        if (buttonIndex === index) {
+          button.setAttribute("aria-current", "page");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      }
+    }
+
+    sheets.forEach((sheet, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = String(index + 1);
+      button.setAttribute("aria-label", `Show sheet ${index + 1}: ${sheet.title}`);
+      button.addEventListener("click", () => showSheet(index));
+      picker.append(button);
+    });
+
+    previous.addEventListener("click", () => showSheet(activeSheet - 1));
+    next.addEventListener("click", () => showSheet(activeSheet + 1));
+    showSheet(activeSheet);
+  </script>
 </body>
 </html>
