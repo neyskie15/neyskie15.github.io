@@ -49,10 +49,20 @@
       letter-spacing: .02em;
     }
 
-    .site-label {
-      color: #666b64;
+    .contact-link {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      padding: 0 15px;
+      border-radius: 6px;
+      background: #263d30;
+      color: #fff;
       font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
     }
+
+    .contact-link:hover { background: #365542; }
 
     main {
       display: flex;
@@ -205,7 +215,7 @@
 
     button:hover:not(:disabled) { border-color: #54745f; }
 
-    button:focus-visible, .pdf-link:focus-visible {
+    button:focus-visible, .pdf-link:focus-visible, .contact-link:focus-visible, footer a:focus-visible {
       outline: 3px solid #85a58f;
       outline-offset: 3px;
     }
@@ -221,9 +231,25 @@
 
     footer {
       flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       padding-top: 12px;
       color: #777b74;
       font-size: 12px;
+    }
+
+    .contact-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a {
+      color: #54745f;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
     }
 
     @media (max-width: 720px) {
@@ -244,6 +270,7 @@
       .page-picker { order: -1; width: 100%; }
       button { min-width: 34px; min-height: 34px; }
       footer { padding-top: 8px; }
+      .contact-options { gap: 8px; }
     }
 
     @media (max-width: 420px) {
@@ -256,7 +283,7 @@
   <div class="page">
     <header>
       <div class="wordmark">Neo Tuble</div>
-      <div class="site-label">CAD Drawing Portfolio</div>
+      <a class="contact-link" href="mailto:neotuble5115@gmail.com" aria-label="Email Neo Tuble">Contact me</a>
     </header>
 
     <main>
@@ -289,7 +316,14 @@
       </section>
     </main>
 
-    <footer>© Neo Tuble</footer>
+    <footer>
+      <span>© Neo Tuble</span>
+      <nav class="contact-options" aria-label="More contact options">
+        <a href="https://www.linkedin.com/in/neo-dominic-tuble-349403453/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.facebook.com/neotuble/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="tel:+639457696699">Call</a>
+      </nav>
+    </footer>
   </div>
 
   <script>
