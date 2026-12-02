@@ -116,6 +116,39 @@
 
     .gallery-heading .eyebrow { margin: 0; }
 
+    .project-picker {
+      display: grid;
+      flex: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .project-button {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    .project-button span {
+      font-weight: 650;
+    }
+
+    .project-button small {
+      margin-top: 3px;
+      color: #777b74;
+      font-size: 11px;
+    }
+
+    .project-button[aria-pressed="true"] {
+      border-color: #54745f;
+      background: #e8eee8;
+    }
+
     .pdf-link {
       color: #365542;
       font-size: 13px;
@@ -261,6 +294,9 @@
       .intro { margin: 8px 0 10px; font-size: 14px; line-height: 1.45; }
       .gallery { padding-top: 10px; }
       .gallery-heading { margin-bottom: 8px; }
+      .project-picker { gap: 5px; margin-bottom: 8px; }
+      .project-button { padding: 7px; font-size: 11px; }
+      .project-button small { font-size: 10px; }
       .sheet { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
       .sheet-details { padding: 10px 14px 12px; }
       .sheet-count { margin-bottom: 6px; }
@@ -297,6 +333,21 @@
           <a class="pdf-link" href="Neo_Tuble_CAD_Portfolio.pdf" target="_blank" rel="noopener">Open full PDF</a>
         </div>
 
+        <nav class="project-picker" id="project-picker" aria-label="Choose a project">
+          <button class="project-button" type="button" aria-pressed="true">
+            <span>Treatment System</span>
+            <small>Sheets 1–2</small>
+          </button>
+          <button class="project-button" type="button" aria-pressed="false">
+            <span>Basin &amp; Enclosure</span>
+            <small>Sheets 3–6</small>
+          </button>
+          <button class="project-button" type="button" aria-pressed="false">
+            <span>Solar Panel Array</span>
+            <small>Sheets 7–8</small>
+          </button>
+        </nav>
+
         <div class="sheet">
           <div class="sheet-stage">
             <img id="sheet-image" src="assets/sheets/page-01.webp" alt="Water treatment system in plan, elevation, and isometric views">
@@ -327,6 +378,12 @@
   </div>
 
   <script>
+    const projects = [
+      { title: "Treatment System", sheets: [0, 1] },
+      { title: "Basin & Enclosure", sheets: [2, 3, 4, 5] },
+      { title: "Solar Panel Array", sheets: [6, 7] }
+    ];
+
     const sheets = [
       {
         title: "Water Treatment System",
@@ -377,39 +434,64 @@
     const previous = document.getElementById("previous-sheet");
     const next = document.getElementById("next-sheet");
     const picker = document.getElementById("page-picker");
+    const projectButtons = [...document.querySelectorAll(".project-button")];
     let activeSheet = 0;
+
+    function renderSheetButtons(project) {
+      picker.replaceChildren();
+      for (const index of project.sheets) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = String(index + 1);
+        button.setAttribute("aria-label", `Show sheet ${index + 1}: ${sheets[index].title}`);
+        button.addEventListener("click", () => showSheet(index));
+        picker.append(button);
+      }
+    }
 
     function showSheet(index) {
       activeSheet = index;
       const sheet = sheets[index];
+      const projectIndex = projects.findIndex(project => project.sheets.includes(index));
+      const project = projects[projectIndex];
       image.src = `assets/sheets/page-${String(index + 1).padStart(2, "0")}.webp`;
       image.alt = sheet.alt;
       count.textContent = `Sheet ${index + 1} of ${sheets.length}`;
       title.textContent = sheet.title;
       description.textContent = sheet.description;
-      previous.disabled = index === 0;
-      next.disabled = index === sheets.length - 1;
+      previous.disabled = project.sheets[0] === index;
+      next.disabled = project.sheets[project.sheets.length - 1] === index;
 
-      for (const [buttonIndex, button] of [...picker.children].entries()) {
-        if (buttonIndex === index) {
-          button.setAttribute("aria-current", "page");
+      for (const [buttonIndex, button] of projectButtons.entries()) {
+        if (buttonIndex === projectIndex) {
+          button.setAttribute("aria-pressed", "true");
         } else {
-          button.removeAttribute("aria-current");
+          button.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      renderSheetButtons(project);
+      for (const [buttonIndex, button] of [...picker.children].entries()) {
+        if (project.sheets[buttonIndex] === index) {
+          button.setAttribute("aria-current", "page");
         }
       }
     }
 
-    sheets.forEach((sheet, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = String(index + 1);
-      button.setAttribute("aria-label", `Show sheet ${index + 1}: ${sheet.title}`);
-      button.addEventListener("click", () => showSheet(index));
-      picker.append(button);
+    projectButtons.forEach((button, index) => {
+      button.addEventListener("click", () => showSheet(projects[index].sheets[0]));
     });
 
-    previous.addEventListener("click", () => showSheet(activeSheet - 1));
-    next.addEventListener("click", () => showSheet(activeSheet + 1));
+    previous.addEventListener("click", () => {
+      const project = projects.find(project => project.sheets.includes(activeSheet));
+      const position = project.sheets.indexOf(activeSheet);
+      if (position > 0) showSheet(project.sheets[position - 1]);
+    });
+    next.addEventListener("click", () => {
+      const project = projects.find(project => project.sheets.includes(activeSheet));
+      const position = project.sheets.indexOf(activeSheet);
+      if (position < project.sheets.length - 1) showSheet(project.sheets[position + 1]);
+    });
     showSheet(activeSheet);
   </script>
 </body>
