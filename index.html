@@ -226,7 +226,7 @@
     .project-picker {
       display: grid;
       flex: none;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -439,6 +439,10 @@
             <span>Solar Panel Array</span>
             <small>Sheets 7–8</small>
           </button>
+          <button class="project-button" type="button" aria-pressed="false">
+            <span>Paper Towel Stopper</span>
+            <small>Sheet 9</small>
+          </button>
         </nav>
 
         <div class="sheet">
@@ -449,6 +453,7 @@
             <p class="sheet-count" id="sheet-count">Sheet 1 of 8</p>
             <h2 id="sheet-title">Water Treatment System</h2>
             <p class="sheet-description" id="sheet-description">An equipment assembly with tanks, filters, piping, and a supporting frame, shown in plan, elevation, and isometric views.</p>
+            <a class="pdf-link" id="sheet-pdf-link" href="boogsh.pdf" target="_blank" rel="noopener" hidden>Open original drawing</a>
           </div>
         </div>
 
@@ -519,7 +524,8 @@
     const projects = [
       { title: "Treatment System", sheets: [0, 1] },
       { title: "Basin & Enclosure", sheets: [2, 3, 4, 5] },
-      { title: "Solar Panel Array", sheets: [6, 7] }
+      { title: "Solar Panel Array", sheets: [6, 7] },
+      { title: "Paper Towel Stopper", sheets: [8] }
     ];
 
     const sheets = [
@@ -562,6 +568,12 @@
         title: "Solar Panel Module",
         description: "Top, edge, and isometric views show the individual panel cell layout and overall module dimensions.",
         alt: "Individual solar panel shown in top, edge, and isometric views"
+      },
+      {
+        title: "Paper Towel Stopper",
+        description: "A paper-towel dispenser stopper that engages when the lever is pressed down, holding the towel in place for tearing.",
+        alt: "Dimensioned paper towel stopper drawing with an isometric dispenser view",
+        pdf: "boogsh.pdf"
       }
     ];
 
@@ -569,6 +581,7 @@
     const count = document.getElementById("sheet-count");
     const title = document.getElementById("sheet-title");
     const description = document.getElementById("sheet-description");
+    const sheetPdfLink = document.getElementById("sheet-pdf-link");
     const previous = document.getElementById("previous-sheet");
     const next = document.getElementById("next-sheet");
     const picker = document.getElementById("page-picker");
@@ -598,6 +611,8 @@
       count.textContent = `Sheet ${index + 1} of ${sheets.length}`;
       title.textContent = sheet.title;
       description.textContent = sheet.description;
+      sheetPdfLink.hidden = !sheet.pdf;
+      if (sheet.pdf) sheetPdfLink.href = sheet.pdf;
       previous.disabled = project.sheets[0] === index;
       next.disabled = project.sheets[project.sheets.length - 1] === index;
 
