@@ -223,6 +223,13 @@
 
     .gallery-heading .eyebrow { margin: 0; }
 
+    .pdf-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .project-picker {
       display: grid;
       flex: none;
@@ -263,6 +270,19 @@
       text-decoration-thickness: 1px;
       text-underline-offset: 3px;
     }
+
+    .pdf-link.primary {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      padding: 0 12px;
+      border-radius: 6px;
+      background: #263d30;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .pdf-link.primary:hover { background: #365542; }
 
     .sheet {
       display: grid;
@@ -403,7 +423,8 @@
     }
 
     @media (max-width: 420px) {
-      .gallery-heading { align-items: flex-start; }
+      .gallery-heading { align-items: flex-start; flex-wrap: wrap; }
+      .pdf-actions { width: 100%; }
       .step-button { padding: 0 8px; }
     }
   </style>
@@ -423,7 +444,10 @@
       <section class="gallery" aria-label="Drawing sheets">
         <div class="gallery-heading">
           <p class="eyebrow">Drawing sheets</p>
-          <a class="pdf-link" href="Neo_Tuble_CAD_Portfolio.pdf" target="_blank" rel="noopener">Open full PDF</a>
+          <div class="pdf-actions">
+            <a class="pdf-link primary" href="Neo_Tuble_Portfolio.pdf" download>Download PDF portfolio</a>
+            <a class="pdf-link" href="Neo_Tuble_CAD_Portfolio.pdf" target="_blank" rel="noopener">Original drawings</a>
+          </div>
         </div>
 
         <nav class="project-picker" id="project-picker" aria-label="Choose a project">
@@ -450,7 +474,7 @@
             <img id="sheet-image" src="assets/sheets/page-01.webp" alt="Water treatment system in plan, elevation, and isometric views">
           </div>
           <div class="sheet-details" aria-live="polite">
-            <p class="sheet-count" id="sheet-count">Sheet 1 of 8</p>
+            <p class="sheet-count" id="sheet-count">Sheet 1 of 9</p>
             <h2 id="sheet-title">Water Treatment System</h2>
             <p class="sheet-description" id="sheet-description">An equipment assembly with tanks, filters, piping, and a supporting frame, shown in plan, elevation, and isometric views.</p>
             <a class="pdf-link" id="sheet-pdf-link" href="boogsh.pdf" target="_blank" rel="noopener" hidden>Open original drawing</a>
